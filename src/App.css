@@ -1,0 +1,168 @@
+
+.service-page {
+  background: #17191c;
+  color: #fff;
+  min-height: 70vh;
+}
+
+.service-hero {
+  padding: 90px 0 100px;
+  background: linear-gradient(135deg, #17191c 0%, #222831 100%);
+}
+
+.service-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #aaa;
+  text-decoration: none;
+  margin-bottom: 65px;
+  transition: color 0.2s ease;
+}
+
+.service-back:hover {
+  color: #fff;
+}
+
+.service-eyebrow {
+  display: block;
+  color: #f0ad4e;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.service-hero h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800;
+  max-width: 850px;
+  margin-bottom: 25px;
+}
+
+.service-intro {
+  color: #c1c5cb;
+  font-size: 19px;
+  line-height: 1.8;
+  max-width: 700px;
+}
+
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.service-call,
+.service-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 23px;
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.service-call {
+  background: #f0ad4e;
+  color: #17191c;
+}
+
+.service-call:hover {
+  background: #ffc46c;
+  color: #17191c;
+}
+
+.service-contact {
+  border: 1px solid #555;
+  color: #fff;
+}
+
+.service-contact:hover {
+  background: #fff;
+  color: #17191c;
+}
+
+.service-content {
+  padding: 85px 0;
+  background: #202329;
+}
+
+.service-content-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.service-content h2,
+.service-cta h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.service-content p,
+.service-cta p {
+  color: #b9bec6;
+  line-height: 1.8;
+}
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.service-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  color: #e4e6e9;
+  line-height: 1.6;
+}
+
+.service-list-item svg {
+  color: #f0ad4e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.service-cta {
+  padding: 85px 0;
+  text-align: center;
+}
+
+.service-cta p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+@media (max-width: 768px) {
+  .service-hero {
+    padding: 55px 0 70px;
+  }
+
+  .service-back {
+    margin-bottom: 45px;
+  }
+
+  .service-content-inner {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .service-content,
+  .service-cta {
+    padding: 60px 0;
+  }
+
+  .service-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

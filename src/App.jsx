@@ -12,14 +12,13 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 import PrivacyPolicy from './pages/PrivacyPolicy';
+import ServicePage from './pages/ServicePage';
 
 function HomePage() {
   return (
     <>
       <Helmet>
-        <title>
-          Bobál Kornél E.V. | Villanyszerelő Pest vármegyében
-        </title>
+        <title>Bobál Kornél E.V. | Villanyszerelő Pest vármegyében</title>
 
         <meta
           name="description"
@@ -28,6 +27,8 @@ function HomePage() {
 
         <meta name="author" content="Bobál Kornél E.V." />
         <meta name="robots" content="index, follow" />
+
+        <link rel="canonical" href="https://bobalvillany.com/" />
 
         <meta property="og:type" content="website" />
         <meta
@@ -64,6 +65,26 @@ function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/adatkezeles" element={<PrivacyPolicy />} />
+
+      <Route
+        path="/villanyszereles"
+        element={<ServicePage serviceKey="villanyszereles" />}
+      />
+
+      <Route
+        path="/hibaelharitas"
+        element={<ServicePage serviceKey="hibaelharitas" />}
+      />
+
+      <Route
+        path="/halozatfelujitas"
+        element={<ServicePage serviceKey="halozatfelujitas" />}
+      />
+
+      <Route
+        path="/elosztotabla-szereles"
+        element={<ServicePage serviceKey="elosztotabla-szereles" />}
+      />
     </Routes>
   );
 }
