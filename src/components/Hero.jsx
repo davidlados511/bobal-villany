@@ -18,7 +18,7 @@ function Hero() {
 
               <h1 className="hero-title">
                 Megbízható villanyszerelés,
-                <span> kompresszió nélkül.</span>
+                <span> kompromisszumok nélkül.</span>
               </h1>
 
               <p className="hero-description">
