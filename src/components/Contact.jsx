@@ -184,7 +184,7 @@ function Contact() {
 
                   <div>
                     <span>Munkavégzés területe</span>
-                    <strong>Pest vármegye és környéke</strong>
+                    <strong>Pest és Heves vármegye, valamint Budapest teljes területe</strong>
                   </div>
                 </div>
 
