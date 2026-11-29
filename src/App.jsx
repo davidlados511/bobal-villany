@@ -12,7 +12,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 import PrivacyPolicy from './pages/PrivacyPolicy';
-import ServicePage from './pages/ServicePage';
+import ServicePage from './components/ServicePage';
 
 function HomePage() {
   return (
