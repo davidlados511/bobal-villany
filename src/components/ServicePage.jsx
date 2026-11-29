@@ -1,7 +1,12 @@
 
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Phone, ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react';
+import {
+  Phone,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle,
+} from 'lucide-react';
 
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -11,7 +16,7 @@ const servicesData = {
     title: 'Lakossági villanyszerelés',
     seoTitle: 'Lakossági villanyszerelés | Bobál Villany',
     description:
-      'Lakossági villanyszerelés Hévízgyörkön, Hatvanban és Pest vármegyében. Elektromos szerelések, hálózatépítés és korszerűsítés.',
+      'Lakossági villanyszerelés Pest vármegyében, Budapesten és Heves vármegyében. Elektromos szerelések, hálózatépítés és korszerűsítés.',
     intro:
       'Megbízható villanyszerelési megoldások otthonába. Új szerelések, kisebb javítások és elektromos munkák elvégzése az Ön igényei szerint.',
     details: [
@@ -27,7 +32,7 @@ const servicesData = {
     title: 'Elektromos hibaelhárítás',
     seoTitle: 'Elektromos hibaelhárítás | Bobál Villany',
     description:
-      'Elektromos hibák feltárása és javítása Hévízgyörgy, Hatvan és környékén. Villanyszerelés lakossági ügyfeleknek.',
+      'Elektromos hibák feltárása és javítása Pest vármegyében, Budapesten és Heves vármegyében.',
     intro:
       'Problémát tapasztal az elektromos hálózatban? Segítünk a hibák feltárásában és a szükséges javítási munkák elvégzésében.',
     details: [
@@ -43,7 +48,7 @@ const servicesData = {
     title: 'Elektromos hálózat felújítása',
     seoTitle: 'Elektromos hálózat felújítása | Bobál Villany',
     description:
-      'Elektromos hálózatok felújítása és korszerűsítése Hévízgyörgyön, Hatvanban és környékén. Lakossági villanyszerelés.',
+      'Elektromos hálózatok felújítása és korszerűsítése Pest vármegyében, Budapesten és Heves vármegyében.',
     intro:
       'Régi vagy elavult az otthoni elektromos hálózat? A korszerűsítés hozzájárulhat az elektromos rendszer biztonságosabb és megbízhatóbb működéséhez.',
     details: [
@@ -59,7 +64,7 @@ const servicesData = {
     title: 'Elosztótábla-szerelés',
     seoTitle: 'Elosztótábla-szerelés | Bobál Villany',
     description:
-      'Elosztótáblák szerelése, cseréje és korszerűsítése Hévízgyörgyön, Hatvanban és környékén.',
+      'Elosztótáblák szerelése, cseréje és korszerűsítése Pest vármegyében, Budapesten és Heves vármegyében.',
     intro:
       'Az elektromos elosztótábla az otthoni hálózat egyik legfontosabb része. Segítünk annak kialakításában, átalakításában és korszerűsítésében.',
     details: [
@@ -81,8 +86,14 @@ function ServicePage({ serviceKey }) {
     <>
       <Helmet>
         <title>{service.seoTitle}</title>
-        <meta name="description" content={service.description} />
+
+        <meta
+          name="description"
+          content={service.description}
+        />
+
         <meta name="robots" content="index, follow" />
+
         <link
           rel="canonical"
           href={`https://bobalvillany.com/${serviceKey}`}
@@ -92,6 +103,8 @@ function ServicePage({ serviceKey }) {
       <Navbar />
 
       <main className="service-page">
+
+        {/* HERO */}
         <section className="service-hero">
           <div className="container">
             <Link to="/" className="service-back">
@@ -105,15 +118,23 @@ function ServicePage({ serviceKey }) {
 
             <h1>{service.title}</h1>
 
-            <p className="service-intro">{service.intro}</p>
+            <p className="service-intro">
+              {service.intro}
+            </p>
 
             <div className="service-actions">
-              <a href="tel:+36705571110" className="service-call">
+              <a
+                href="tel:+36705571110"
+                className="service-call"
+              >
                 <Phone size={18} />
                 +36 70 557 1110
               </a>
 
-              <Link to="/#contact" className="service-contact">
+              <Link
+                to="/#contact"
+                className="service-contact"
+              >
                 Ajánlatot kérek
                 <ArrowRight size={18} />
               </Link>
@@ -121,55 +142,90 @@ function ServicePage({ serviceKey }) {
           </div>
         </section>
 
+        {/* SERVICE DETAILS */}
         <section className="service-content">
           <div className="container">
             <div className="service-content-inner">
+
               <div>
-                <span className="service-eyebrow">SZOLGÁLTATÁSAINK</span>
+                <span className="service-eyebrow">
+                  SZOLGÁLTATÁSAINK
+                </span>
+
                 <h2>Miben tudunk segíteni?</h2>
+
                 <p>{service.description}</p>
               </div>
 
               <div className="service-list">
                 {service.details.map((detail) => (
-                  <div className="service-list-item" key={detail}>
+                  <div
+                    className="service-list-item"
+                    key={detail}
+                  >
                     <CheckCircle size={20} />
                     <span>{detail}</span>
                   </div>
                 ))}
               </div>
+
             </div>
           </div>
         </section>
 
-        <section className="service-cta">
+        {/* SERVICE AREA */}
+        <section className="service-area">
+          <div className="container">
+            <div className="service-area-content">
 
-<section className="service-area">
-  <div className="container">
-    <div className="service-area-content">
-      <span className="service-eyebrow">
-        SZOLGÁLTATÁSI TERÜLET
-      </span>
+              <span className="service-eyebrow">
+                SZOLGÁLTATÁSI TERÜLET
+              </span>
 
-      <h2>Villanyszerelés Pest és Heves vármegyében, Budapesten</h2>
+              <h2>
+                Villanyszerelés Pest és Heves vármegyében, Budapesten
+              </h2>
 
-      <p>
-        A Bobál Villany lakossági villanyszerelési szolgáltatásokat
-        vállal Pest vármegye teljes területén, Budapesten és
-        Heves vármegyében. A munkavégzés helyszínéről és a
-        részletekről telefonon vagy üzenetben egyeztethetünk.
-      </p>
+              <p>
+                A Bobál Villany lakossági villanyszerelési
+                szolgáltatásokat vállal Pest vármegye teljes
+                területén, Budapesten és Heves vármegyében.
+                A munkavégzés helyszínéről és a részletekről
+                telefonon vagy üzenetben egyeztethetünk.
+              </p>
 
-      <div className="service-area-tags">
-        <span>Pest vármegye</span>
-        <span>Budapest</span>
-        <span>Heves vármegye</span>
-      </div>
-    </div>
-  </div>
-</section>
+              <div className="service-area-tags">
+                <span>Pest vármegye</span>
+                <span>Budapest</span>
+                <span>Heves vármegye</span>
+              </div>
 
+            </div>
+          </div>
         </section>
+
+        {/* CONTACT CTA */}
+        <section className="service-cta">
+          <div className="container">
+
+            <h2>Villanyszerelésre van szüksége?</h2>
+
+            <p>
+              Vegye fel velünk a kapcsolatot, és egyeztessünk
+              a szükséges munkáról!
+            </p>
+
+            <a
+              href="tel:+36705571110"
+              className="service-call"
+            >
+              <Phone size={18} />
+              Hívás: +36 70 557 1110
+            </a>
+
+          </div>
+        </section>
+
       </main>
 
       <Footer />
