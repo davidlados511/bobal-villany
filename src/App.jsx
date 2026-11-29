@@ -42,75 +42,7 @@ function HomePage() {
         <meta property="og:locale" content="hu_HU" />
 
         <meta name="theme-color" content="#17191C" />
-        <script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Electrician",
-      "name": "Bobál Kornél E.V.",
-      "url": "https://bobalvillany.com",
-      "telephone": "+36705571110",
-      "email": "kornelbobal9@gmail.com",
-      "description": "Lakossági villanyszerelés, hibaelhárítás, elektromos hálózat kiépítése, elosztótábla szerelés és korszerűsítés Pest vármegyében, Budapesten és Heves vármegyében.",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Béke utca 24.",
-        "postalCode": "2192",
-        "addressLocality": "Hévízgyörk",
-        "addressCountry": "HU"
-      },
-      "areaServed": [
-        {
-          "@type": "AdministrativeArea",
-          "name": "Pest vármegye"
-        },
-        {
-          "@type": "City",
-          "name": "Budapest"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Heves vármegye"
-        }
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Villanyszerelési szolgáltatások",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Lakossági villanyszerelés"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Villanyszerelési hibaelhárítás"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Elektromos hálózat kiépítése és felújítása"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Elosztótábla szerelés"
-            }
-          }
-        ]
-      }
-    })
-  }}
-/>
+        
       </Helmet>
 
       <Navbar />
