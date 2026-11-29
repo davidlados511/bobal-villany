@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
@@ -14,6 +13,25 @@ import {
   CheckCircle,
   AlertCircle,
 } from 'lucide-react';
+
+// GA4-esemény küldése csak akkor, ha a látogató elfogadta
+// a statisztikai sütiket, és a Google Analytics betöltődött.
+function trackAnalyticsEvent(eventName) {
+  try {
+    const hasConsent =
+      localStorage.getItem('cookie-consent') === 'accepted';
+
+    if (hasConsent && typeof window.gtag === 'function') {
+      window.gtag('event', eventName, {
+        page_location: window.location.href,
+      });
+    }
+  } catch (error) {
+    // Ha a böngésző tiltja a localStorage elérését,
+    // a kapcsolatfelvétel ettől még zavartalanul működik.
+    console.warn('Analytics esemény nem küldhető:', error);
+  }
+}
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -71,6 +89,10 @@ function Contact() {
         }
       );
 
+      // Csak sikeres EmailJS-küldés után mérjük az űrlapbeküldést.
+      // Személyes adatot (név, telefon, e-mail, üzenet) nem küldünk a GA4-nek.
+      trackAnalyticsEvent('form_submit');
+
       setStatus({
         type: 'success',
         message:
@@ -84,7 +106,6 @@ function Contact() {
         subject: '',
         message: '',
       });
-
     } catch (error) {
       console.error('EmailJS küldési hiba:', error);
 
@@ -93,7 +114,6 @@ function Contact() {
         message:
           'Az üzenet küldése nem sikerült. Kérjük, próbálja újra, vagy vegye fel velünk telefonon a kapcsolatot!',
       });
-
     } finally {
       setIsSending(false);
     }
@@ -102,11 +122,8 @@ function Contact() {
   return (
     <section className="contact-section section-padding" id="contact">
       <div className="container">
-
         <div className="contact-heading text-center">
-          <span className="contact-eyebrow">
-            KAPCSOLAT
-          </span>
+          <span className="contact-eyebrow">KAPCSOLAT</span>
 
           <h2 className="contact-title">
             Beszéljük meg <span>az elképzeléseit!</span>
@@ -119,15 +136,11 @@ function Contact() {
         </div>
 
         <div className="row g-4 align-items-stretch">
-
           {/* Contact information */}
           <div className="col-12 col-lg-5">
             <div className="contact-info">
-
               <div>
-                <span className="contact-info-label">
-                  ELÉRHETŐSÉGEK
-                </span>
+                <span className="contact-info-label">ELÉRHETŐSÉGEK</span>
 
                 <h3>Keressen bizalommal!</h3>
 
@@ -138,10 +151,10 @@ function Contact() {
               </div>
 
               <div className="contact-items">
-
                 <a
                   href="tel:+36705571110"
                   className="contact-item"
+                  onClick={() => trackAnalyticsEvent('phone_click')}
                 >
                   <div className="contact-item-icon">
                     <Phone size={21} />
@@ -161,6 +174,7 @@ function Contact() {
                 <a
                   href="mailto:kornelbobal9@gmail.com"
                   className="contact-item"
+                  onClick={() => trackAnalyticsEvent('email_click')}
                 >
                   <div className="contact-item-icon">
                     <Mail size={21} />
@@ -184,10 +198,11 @@ function Contact() {
 
                   <div>
                     <span>Munkavégzés területe</span>
-                    <strong>Pest és Heves vármegye, valamint Budapest teljes területe</strong>
+                    <strong>
+                      Pest és Heves vármegye, valamint Budapest teljes területe
+                    </strong>
                   </div>
                 </div>
-
               </div>
 
               <div className="contact-availability">
@@ -198,14 +213,12 @@ function Contact() {
                   <p>Keressen telefonon vagy üzenetben!</p>
                 </div>
               </div>
-
             </div>
           </div>
 
           {/* Contact form */}
           <div className="col-12 col-lg-7">
             <div className="contact-form-wrapper">
-
               <div className="contact-form-heading">
                 <div>
                   <h3>Ajánlatkérés</h3>
@@ -219,11 +232,8 @@ function Contact() {
 
               <form onSubmit={handleSubmit}>
                 <div className="row g-3">
-
                   <div className="col-12 col-md-6">
-                    <label htmlFor="contact-name">
-                      Teljes név *
-                    </label>
+                    <label htmlFor="contact-name">Teljes név *</label>
 
                     <input
                       id="contact-name"
@@ -240,9 +250,7 @@ function Contact() {
                   </div>
 
                   <div className="col-12 col-md-6">
-                    <label htmlFor="contact-phone">
-                      Telefonszám *
-                    </label>
+                    <label htmlFor="contact-phone">Telefonszám *</label>
 
                     <input
                       id="contact-phone"
@@ -259,9 +267,7 @@ function Contact() {
                   </div>
 
                   <div className="col-12 col-md-6">
-                    <label htmlFor="contact-email">
-                      E-mail cím *
-                    </label>
+                    <label htmlFor="contact-email">E-mail cím *</label>
 
                     <input
                       id="contact-email"
@@ -278,9 +284,7 @@ function Contact() {
                   </div>
 
                   <div className="col-12 col-md-6">
-                    <label htmlFor="contact-subject">
-                      Szolgáltatás
-                    </label>
+                    <label htmlFor="contact-subject">Szolgáltatás</label>
 
                     <select
                       id="contact-subject"
@@ -289,44 +293,29 @@ function Contact() {
                       value={formData.subject}
                       onChange={handleChange}
                     >
-                      <option value="">
-                        Válasszon szolgáltatást
-                      </option>
-
+                      <option value="">Válasszon szolgáltatást</option>
                       <option value="Lakossági villanyszerelés">
                         Lakossági villanyszerelés
                       </option>
-
-                      <option value="Hibaelhárítás">
-                        Hibaelhárítás
-                      </option>
-
+                      <option value="Hibaelhárítás">Hibaelhárítás</option>
                       <option value="Hálózat kiépítése">
                         Hálózat kiépítése
                       </option>
-
                       <option value="Elosztótábla szerelés">
                         Elosztótábla szerelés
                       </option>
-
                       <option value="Világítástechnika">
                         Világítástechnika
                       </option>
-
                       <option value="Felújítás és korszerűsítés">
                         Felújítás és korszerűsítés
                       </option>
-
-                      <option value="Egyéb">
-                        Egyéb
-                      </option>
+                      <option value="Egyéb">Egyéb</option>
                     </select>
                   </div>
 
                   <div className="col-12">
-                    <label htmlFor="contact-message">
-                      Üzenet *
-                    </label>
+                    <label htmlFor="contact-message">Üzenet *</label>
 
                     <textarea
                       id="contact-message"
@@ -386,13 +375,10 @@ function Contact() {
                       olvashat részletesebben.
                     </p>
                   </div>
-
                 </div>
               </form>
-
             </div>
           </div>
-
         </div>
       </div>
     </section>
