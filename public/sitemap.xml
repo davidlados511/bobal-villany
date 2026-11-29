@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://bobalvillany.com/</loc>
   </url>
+
+  <url>
+    <loc>https://bobalvillany.com/villanyszereles</loc>
+  </url>
+
+  <url>
+    <loc>https://bobalvillany.com/hibaelharitas</loc>
+  </url>
+
+  <url>
+    <loc>https://bobalvillany.com/halozatfelujitas</loc>
+  </url>
+
+  <url>
+    <loc>https://bobalvillany.com/elosztotabla-szereles</loc>
+  </url>
+
   <url>
     <loc>https://bobalvillany.com/adatkezeles</loc>
   </url>
+
 </urlset>
