@@ -143,18 +143,32 @@ function ServicePage({ serviceKey }) {
         </section>
 
         <section className="service-cta">
-          <div className="container">
-            <h2>Villanyszerelésre van szüksége?</h2>
-            <p>
-              Vegye fel velünk a kapcsolatot, és egyeztessünk a
-              szükséges munkáról!
-            </p>
 
-            <a href="tel:+36705571110" className="service-call">
-              <Phone size={18} />
-              Hívás: +36 70 557 1110
-            </a>
-          </div>
+<section className="service-area">
+  <div className="container">
+    <div className="service-area-content">
+      <span className="service-eyebrow">
+        SZOLGÁLTATÁSI TERÜLET
+      </span>
+
+      <h2>Villanyszerelés Pest és Heves vármegyében, Budapesten</h2>
+
+      <p>
+        A Bobál Villany lakossági villanyszerelési szolgáltatásokat
+        vállal Pest vármegye teljes területén, Budapesten és
+        Heves vármegyében. A munkavégzés helyszínéről és a
+        részletekről telefonon vagy üzenetben egyeztethetünk.
+      </p>
+
+      <div className="service-area-tags">
+        <span>Pest vármegye</span>
+        <span>Budapest</span>
+        <span>Heves vármegye</span>
+      </div>
+    </div>
+  </div>
+</section>
+
         </section>
       </main>
 

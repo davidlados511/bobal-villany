@@ -1650,3 +1650,44 @@ img {
 .contact-privacy-note a:hover {
   color: var(--color-yellow-hover);
 }
+
+
+.service-area {
+  padding: 75px 0;
+  background: #17191c;
+}
+
+.service-area-content {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.service-area-content h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.service-area-content p {
+  color: #b9bec6;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.service-area-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.service-area-tags span {
+  padding: 10px 18px;
+  border: 1px solid #444a53;
+  border-radius: 30px;
+  color: #f0ad4e;
+  font-size: 14px;
+  font-weight: 600;
+}
