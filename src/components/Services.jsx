@@ -1,4 +1,6 @@
 
+import { Link } from 'react-router-dom';
+
 import {
   Zap,
   Wrench,
@@ -16,6 +18,7 @@ const services = [
     title: 'Lakossági villanyszerelés',
     description:
       'Elektromos hálózatok kiépítése, korszerűsítése és javítása otthonokban.',
+    path: '/villanyszereles',
   },
   {
     icon: Wrench,
@@ -23,6 +26,7 @@ const services = [
     title: 'Hibaelhárítás',
     description:
       'Elektromos problémák feltárása, hibák javítása és biztonságos helyreállítás.',
+    path: '/hibaelharitas',
   },
   {
     icon: Cable,
@@ -30,6 +34,7 @@ const services = [
     title: 'Elektromos hálózat kiépítése',
     description:
       'Új elektromos vezetékek, áramkörök és hálózatok szakszerű kialakítása.',
+    path: '/halozatfelujitas',
   },
   {
     icon: Zap,
@@ -37,6 +42,7 @@ const services = [
     title: 'Elosztótábla szerelés',
     description:
       'Biztosítéktáblák korszerűsítése, cseréje és elektromos elosztók kialakítása.',
+    path: '/elosztotabla-szereles',
   },
   {
     icon: Lightbulb,
@@ -44,6 +50,7 @@ const services = [
     title: 'Világítástechnika',
     description:
       'Beltéri és kültéri világítások, LED rendszerek telepítése és kialakítása.',
+    path: '/villanyszereles',
   },
   {
     icon: ShieldCheck,
@@ -51,6 +58,7 @@ const services = [
     title: 'Elektromos biztonság',
     description:
       'Elektromos rendszerek állapotának ellenőrzése és biztonságos működésének támogatása.',
+    path: '/elosztotabla-szereles',
   },
 ];
 
@@ -58,10 +66,7 @@ function Services() {
   return (
     <section className="services-section section-padding" id="services">
       <div className="container">
-
-        {/* Section heading */}
         <div className="services-heading text-center">
-
           <span className="section-eyebrow">
             AMIBEN SEGÍTHETEK
           </span>
@@ -75,12 +80,9 @@ function Services() {
             hálózat kialakításáról, a cél minden esetben a
             biztonságos és megbízható kivitelezés.
           </p>
-
         </div>
 
-        {/* Service cards */}
         <div className="row g-4">
-
           {services.map((service) => {
             const Icon = service.icon;
 
@@ -90,7 +92,6 @@ function Services() {
                 key={service.number}
               >
                 <div className="service-card">
-
                   <div className="service-card-top">
                     <div className="service-icon">
                       <Icon size={25} strokeWidth={1.8} />
@@ -105,35 +106,31 @@ function Services() {
 
                   <p>{service.description}</p>
 
-                  <a
-                    href="#contact"
+                  <Link
+                    to={service.path}
                     className="service-link"
-                    aria-label={`${service.title} – kapcsolatfelvétel`}
+                    aria-label={`${service.title} – részletek`}
                   >
-                    Érdeklődöm
+                    Részletek
                     <ArrowUpRight size={17} />
-                  </a>
-
+                  </Link>
                 </div>
               </div>
             );
           })}
-
         </div>
 
-        {/* Bottom CTA */}
         <div className="services-bottom">
           <p>
             Nem találta meg, amit keresett?
             <strong> Vegye fel velem a kapcsolatot!</strong>
           </p>
 
-          <a href="#contact" className="btn-yellow">
+          <Link to="/#contact" className="btn-yellow">
             Kapcsolatfelvétel
             <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </div>
-
       </div>
     </section>
   );
