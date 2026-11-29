@@ -1,0 +1,71 @@
+
+import { Helmet } from 'react-helmet-async';
+import { Routes, Route } from 'react-router-dom';
+
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Services from './components/Services';
+import WhyChooseUs from './components/WhyChooseUs';
+import About from './components/About';
+import References from './components/References';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+
+import PrivacyPolicy from './pages/PrivacyPolicy';
+
+function HomePage() {
+  return (
+    <>
+      <Helmet>
+        <title>
+          Bobál Kornél E.V. | Villanyszerelő Pest vármegyében
+        </title>
+
+        <meta
+          name="description"
+          content="Villanyszerelés Pest vármegyében és környékén. Lakossági villanyszerelés, hibaelhárítás, elektromos hálózat kiépítése, elosztótábla szerelés és korszerűsítés. Keressen bizalommal!"
+        />
+
+        <meta name="author" content="Bobál Kornél E.V." />
+        <meta name="robots" content="index, follow" />
+
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:title"
+          content="Bobál Kornél E.V. | Villanyszerelés"
+        />
+        <meta
+          property="og:description"
+          content="Lakossági villanyszerelés, hibaelhárítás és elektromos hálózatok kiépítése Pest vármegyében és környékén."
+        />
+        <meta property="og:locale" content="hu_HU" />
+
+        <meta name="theme-color" content="#17191C" />
+      </Helmet>
+
+      <Navbar />
+
+      <main>
+        <Hero />
+        <Services />
+        <WhyChooseUs />
+        <About />
+        <References />
+        <Contact />
+      </main>
+
+      <Footer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/adatkezeles" element={<PrivacyPolicy />} />
+    </Routes>
+  );
+}
+
+export default App;
