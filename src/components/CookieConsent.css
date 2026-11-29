@@ -1,4 +1,3 @@
-
 .cookie-banner {
   position: fixed;
   bottom: 20px;
@@ -41,6 +40,10 @@
   text-decoration: none;
 }
 
+.cookie-banner a:hover {
+  text-decoration: underline;
+}
+
 .cookie-buttons {
   display: flex;
   gap: 10px;
@@ -52,6 +55,7 @@
   border-radius: 7px;
   font-weight: 600;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .cookie-reject {
@@ -60,10 +64,39 @@
   border: 1px solid #555d68;
 }
 
+.cookie-reject:hover {
+  background: #343941;
+}
+
 .cookie-accept {
   background: #f0ad4e;
   color: #17191c;
   border: 1px solid #f0ad4e;
+}
+
+.cookie-accept:hover {
+  background: #ffc16a;
+}
+
+.cookie-settings-trigger {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 99998;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #555d68;
+  background: #202329;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.cookie-settings-trigger:hover {
+  border-color: #f0ad4e;
+  color: #f0ad4e;
 }
 
 @media (max-width: 700px) {
