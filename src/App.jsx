@@ -10,6 +10,7 @@ import About from './components/About';
 import References from './components/References';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CookieConsent from "./components/CookieConsent";
 
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ServicePage from './components/ServicePage';
@@ -63,6 +64,9 @@ function HomePage() {
 
 function App() {
   return (
+
+   <>
+
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/adatkezeles" element={<PrivacyPolicy />} />
@@ -87,6 +91,9 @@ function App() {
         element={<ServicePage serviceKey="elosztotabla-szereles" />}
       />
     </Routes>
+
+    <CookieConsent />
+    </>
   );
 }
 
