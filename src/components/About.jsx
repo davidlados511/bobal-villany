@@ -40,7 +40,7 @@ function About() {
             <div className="about-image-wrapper">
 
               <img
-                src="/images/electrician-about.jpg"
+                src="/images/electrician-about.jpeg"
                 alt="Bobál Kornél villanyszerelési munkavégzés közben"
                 className="about-image"
                 loading="lazy"
