@@ -286,14 +286,21 @@ img {
 .hero-image-wrapper {
   position: relative;
   height: 510px;
+  width: 100%;
   border-radius: 18px;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080808;
 }
 
 .hero-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 .hero-image-overlay {
@@ -304,6 +311,7 @@ img {
     rgba(0, 0, 0, 0.55),
     transparent 50%
   );
+  pointer-events: none;
 }
 
 .hero-image-card {
@@ -319,6 +327,7 @@ img {
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 12px;
+  z-index: 2;
 }
 
 .hero-card-icon {
@@ -392,12 +401,11 @@ img {
     height: 340px;
   }
 
-  .hero-image-card {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    padding: 13px;
+  .hero-image {
+    width: 90%;
+    height: 75%;
   }
+
 }
 
 
@@ -1690,4 +1698,12 @@ img {
   color: #f0ad4e;
   font-size: 14px;
   font-weight: 600;
+}
+
+.brand-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }

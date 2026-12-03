@@ -28,10 +28,11 @@ function Footer() {
           {/* Brand */}
           <div className="col-12 col-lg-5">
             <a href="#home" className="footer-brand">
-              <div className="footer-brand-icon">
-                <Zap size={24} />
-              </div>
-
+<img
+  src="images/main-logo-white.png"
+  alt="Bobál Kornél Villanyszerelés"
+  className="brand-logo"
+/>
               <div className="footer-brand-text">
                 <strong>BOBÁL KORNÉL</strong>
                 <span>E.V. VILLANYSZERELÉS</span>

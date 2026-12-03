@@ -66,22 +66,13 @@ function Hero() {
 
               <div className="hero-image-overlay"></div>
 
-              <div className="hero-image-card">
-                <div className="hero-card-icon">
-                  <Clock size={23} />
-                </div>
 
-                <div>
-                  <strong>Megbízható szakértelem</strong>
-                  <p>Átgondolt elektromos megoldások</p>
-                </div>
               </div>
 
             </div>
           </div>
 
         </div>
-      </div>
     </section>
   );
 }

@@ -24,9 +24,11 @@ function Navbar() {
           href="#home"
           onClick={closeMenu}
         >
-          <span className="brand-icon">
-            ⚡
-          </span>
+<img
+  src="images/main-logo.png"
+  alt="Bobál Kornél Villanyszerelés"
+  className="brand-logo"
+/>
 
           <span className="brand-text">
             <strong>BOBÁL KORNÉL</strong>
