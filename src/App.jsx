@@ -15,6 +15,8 @@ import CookieConsent from "./components/CookieConsent";
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ServicePage from './components/ServicePage';
 
+import MarqueeSection from './components/MarqueeSection';
+
 function HomePage() {
   return (
     <>
@@ -50,6 +52,7 @@ function HomePage() {
 
       <main>
         <Hero />
+        <MarqueeSection />
         <Services />
         <WhyChooseUs />
         <About />

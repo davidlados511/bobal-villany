@@ -1,0 +1,126 @@
+
+.marquee-section {
+  width: 100%;
+  overflow: hidden;
+  padding: 22px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.marquee-track {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 45s linear infinite;
+  will-change: transform;
+}
+
+.marquee-content.reverse {
+  animation-name: marquee-right;
+  animation-duration: 50s;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+/* KEREKÍTETT KÁRTYÁK */
+
+.marquee-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 19px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.035);
+  color: inherit;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.marquee-card:hover {
+  border-color: #f5c400;
+  background: rgba(245, 196, 0, 0.07);
+}
+
+/* SÁRGA PIPA */
+
+.marquee-card-icon {
+  color: #f5c400;
+  flex-shrink: 0;
+}
+
+/* MOZGÁS: BALRA */
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* MOZGÁS: JOBBRA */
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* MOBIL */
+
+@media (max-width: 768px) {
+  .marquee-section {
+    padding: 16px 0;
+    gap: 10px;
+  }
+
+  .marquee-group {
+    gap: 8px;
+    padding-right: 8px;
+  }
+
+  .marquee-card {
+    padding: 9px 14px;
+    font-size: 11px;
+    gap: 7px;
+  }
+
+  .marquee-card-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ANIMÁCIÓ AKADÁLYMENTESÍTÉSE */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-content {
+    animation: none;
+  }
+}
